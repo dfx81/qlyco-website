@@ -1,10 +1,10 @@
 :root {
-   --light: 255, 250, 240;
-   --light-blue: 184, 205, 255;
-   --light-orange: 255, 196, 148;
-   --dark-blue: 0, 84, 194;
-   --dark-orange: 171, 68, 13;
-   --dark: 15, 19, 39;
+    --light: 255, 250, 240;
+    --light-blue: 184, 205, 255;
+    --light-orange: 255, 196, 148;
+    --dark-blue: 0, 84, 194;
+    --dark-orange: 171, 68, 13;
+    --dark: 15, 19, 39;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -77,22 +77,108 @@ hr {
     font-style: italic;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     border-bottom: 2px dashed rgba(var(--on-primary), .5);
 }
 
-html, body {
+html,
+body {
     margin: 0;
     padding: 0;
 }
 
-body > * > * {
+html {
+    height: 100%;
+}
+
+html {
+    scrollbar-gutter: stable both-edges;
+}
+
+body {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+body>* {
+    width: 100%;
+}
+
+body>*>* {
     max-width: 80ch;
     margin-inline: auto;
     padding-inline: 1em;
 }
 
-header, footer {
+div.carousel {
+    width: 100%;
+    aspect-ratio: 16/9;
+    scrollbar-gutter: stable both-edges;
+    border-radius: 16px;
+    anchor-name: --carousel;
+}
+
+.carousel.x {
+    display: flex;
+    overflow-x: auto;
+    padding-inline: 32px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+
+    >* {
+        scroll-snap-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &::scroll-button(*) {
+        position: fixed;
+        position-anchor: --carousel;
+        position-visibility: always;
+        background-color: rgba(var(--primary), .5);
+        backdrop-filter: blur(8px);
+        color: rgb(var(--on-primary));
+        border-radius: 48px;
+        border: 2px solid rgb(var(--on-primary));
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: auto;
+        aspect-ratio: 1;
+        font-size: 16pt;
+        font-family: monospace;
+        margin: 8px;
+        padding: 8px;
+    }
+
+    &::scroll-button(right) {
+        position-area: inline-end center;
+        content: ">" / "Next";
+    }
+
+    &::scroll-button(left) {
+        position-area: inline-start center;
+        content: "<" / "Previous";
+    }
+}
+
+header,
+footer {
     background-color: rgba(var(--primary), .25);
     backdrop-filter: blur(16px);
     padding: 1em;
@@ -104,7 +190,7 @@ header {
     border-bottom: 1px solid rgb(var(--on-primary));
 }
 
-header > div.header-contents {
+header>div.header-contents {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -112,15 +198,27 @@ header > div.header-contents {
 
 main {
     max-width: 80ch;
-    height: 200vh;
     margin-block: 1em;
     margin-inline: auto;
+    flex: 1;
 }
 
-main > div.main-contents {
+main>div.main-contents {
     display: flex;
     flex-direction: column;
     gap: .75em;
+}
+
+div.iframe-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+div.iframe-wrapper>* {
+    width: 100%;
+    height: 100%;
 }
 
 footer {
@@ -129,14 +227,14 @@ footer {
     border-top: 1px solid rgb(var(--on-primary));
 }
 
-footer > div.footer-contents {
+footer>div.footer-contents {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 @media (min-width: 768px) {
-    header > div.header-contents {
+    header>div.header-contents {
         justify-content: flex-start;
     }
 }
