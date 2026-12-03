@@ -1,0 +1,30 @@
+:root {
+    --light: 255, 250, 240;
+    --light-blue: 184, 205, 255;
+    --light-orange: 255, 196, 148;
+    --dark-blue: 0, 84, 194;
+    --dark-orange: 171, 68, 13;
+    --dark: 15, 19, 39;
+
+    
+    --font-general: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+    --font-monospace: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: var(--dark);
+        --on-primary: var(--light);
+        --secondary: var(--light-orange);
+        --tertiary: var(--light-blue);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --primary: var(--light);
+        --on-primary: var(--dark);
+        --secondary: var(--dark-blue);
+        --tertiary: var(--dark-orange);
+    }
+}
