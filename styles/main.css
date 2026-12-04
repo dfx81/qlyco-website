@@ -83,7 +83,7 @@ body {
         width: 100%;
 
         >* {
-            max-width: 80ch;
+            max-width: 960px;
             margin-inline: auto;
             padding-inline: 1em;
         }
@@ -110,7 +110,7 @@ header {
 }
 
 main {
-    max-width: 80ch;
+    max-width: 960px;
     margin-block: 1em;
     margin-inline: auto;
     flex: 1;
@@ -135,7 +135,7 @@ footer {
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
     header>div.header-contents {
         justify-content: flex-start;
     }
