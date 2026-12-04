@@ -9,7 +9,7 @@ div.container {
     grid-auto-flow: dense;
     grid-auto-rows: 1fr;
     gap: 8px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     & > div.tile {
         background-color: white;
@@ -82,11 +82,50 @@ div.container {
             background-repeat: no-repeat;
         }
     }
+
+    & > div.tile.tile-3-3 {
+        grid-column: span 3;
+        grid-row: span 3;
+
+        &.bg {
+            background-image:
+                url("https://picsum.photos/300");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    }
+
+    & > div.tile.tile-4-1 {
+        grid-column: span 4;
+        grid-row: span 1;
+
+        &.bg {
+            background-image:
+                url("https://picsum.photos/400/100");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    }
+
+    & > div.tile.tile-4-2 {
+        grid-column: span 4;
+        grid-row: span 2;
+
+        &.bg {
+            background-image:
+                url("https://picsum.photos/400/200");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    }
 }
 
 @media (min-width: 768px) {
     div.container {
         grid-auto-rows: 1fr;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(8, minmax(0, 1fr));
     }
 }
