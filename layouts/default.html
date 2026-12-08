@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+{{template "includes/head.html" .}}
+<body>
+    {{template "includes/header.html" .}}
+    <main>
+        <div class="main-contents">
+            {{block "content" .}}
+            {{end}}
+        </div>
+    </main>
+    {{template "includes/footer.html" .}}
+</body>
+
+</html>

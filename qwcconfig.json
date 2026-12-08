@@ -1,0 +1,9 @@
+{
+	"url": "http://localhost:8080/",
+	"page_size": 32,
+	"collection_size": 320,
+	"markdown": {
+		"heading_ids": false,
+		"smart_typography": false
+	}
+}
