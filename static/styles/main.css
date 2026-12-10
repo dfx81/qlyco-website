@@ -135,6 +135,34 @@ footer {
     }
 }
 
+img {
+    object-fit: cover;
+    object-position: center;
+
+    &.fluid-w {
+        max-width: 100%;
+        height: auto;
+    }
+
+    &.fluid-h {
+        width: auto;
+        max-height: 100%;
+    }
+
+    &.fill {
+        width: 100%;
+        height: 100%;
+    }
+
+    &.aspect-1 {
+        aspect-ratio: 1;
+    }
+
+    &.aspect-16-9 {
+        aspect-ratio: 16/9;
+    }
+}
+
 @media (min-width: 992px) {
     header>div.header-contents {
         justify-content: flex-start;
